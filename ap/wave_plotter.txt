@@ -1,0 +1,11 @@
+module wave_plotter(
+    input [9:0] pixel_y,
+    input [9:0] wave_y,
+    output wave_pixel
+);
+
+assign wave_pixel =
+       (pixel_y >= wave_y-1) &&
+       (pixel_y <= wave_y+1);
+
+endmodule

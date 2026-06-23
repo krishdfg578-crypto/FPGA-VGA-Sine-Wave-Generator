@@ -1,0 +1,176 @@
+ -------------------------------------------------------------------------------- 
+ 14.7 
+ Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved. 
+  
+ Design file:              C:\Users\lenovo\wavefrom\top_module.ncd 
+ Physical constraint file: C:\Users\lenovo\wavefrom\top_module.pcf 
+ Device,package,speed:     xc6slx9,tqg144,C,-2 (PRODUCTION 1.23 2013-10-13) 
+ Report level:             verbose report 
+  
+ Environment Variable      Effect  
+ --------------------      ------  
+ NONE                      No environment variables were set 
+ -------------------------------------------------------------------------------- 
+  
+  
+ INFO:Timing:3412 - To improve timing, see the Timing Closure User Guide (UG612). 
+ INFO:Timing:2752 - To get complete path coverage, use the unconstrained paths  
+    option. All paths that are not constrained will be reported in the  
+    unconstrained paths section(s) of the report. 
+ INFO:Timing:3339 - The clock-to-out numbers in this timing report are based on  
+    a 50 Ohm transmission line loading model.  For the details of this model,  
+    and for more information on accounting for different loading conditions,  
+    please see the device datasheet. 
+  
+ ================================================================================ 
+ Timing constraint: TS_osc = PERIOD TIMEGRP "osc" 20 ns HIGH 50%; 
+ For more information, see Period Analysis in the Timing Closure User Guide (UG612). 
+  1 path analyzed, 1 endpoint analyzed, 0 failing endpoints 
+  0 timing errors detected. (0 setup errors, 0 hold errors, 0 component switching limit errors) 
+  Minimum period is   2.666ns. 
+ -------------------------------------------------------------------------------- 
+ Slack (setup path):     18.945ns (requirement - (data path - clock path skew + uncertainty)) 
+   Source:               clk25 (FF) 
+   Destination:          clk25 (FF) 
+   Requirement:          20.000ns 
+   Data Path Delay:      1.020ns (Levels of Logic = 1) 
+   Clock Path Skew:      0.000ns 
+   Source Clock:         clk_BUFGP rising at 0.000ns 
+   Destination Clock:    clk_BUFGP rising at 20.000ns 
+   Clock Uncertainty:    0.035ns 
+  
+   Clock Uncertainty:          0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE 
+     Total System Jitter (TSJ):  0.070ns 
+     Total Input Jitter (TIJ):   0.000ns 
+     Discrete Jitter (DJ):       0.000ns 
+     Phase Error (PE):           0.000ns 
+  
+   Maximum Data Path at Slow Process Corner: clk25 to clk25 
+     Location             Delay type         Delay(ns)  Physical Resource 
+                                                        Logical Resource(s) 
+     -------------------------------------------------  ------------------- 
+     SLICE_X12Y33.DQ      Tcko                  0.525   clk25 
+                                                        clk25 
+     SLICE_X12Y33.D6      net (fanout=2)        0.156   clk25 
+     SLICE_X12Y33.CLK     Tas                   0.339   clk25 
+                                                        clk25_INV_1_o1_INV_0 
+                                                        clk25 
+     -------------------------------------------------  --------------------------- 
+     Total                                      1.020ns (0.864ns logic, 0.156ns route) 
+                                                        (84.7% logic, 15.3% route) 
+  
+ -------------------------------------------------------------------------------- 
+  
+ Hold Paths: TS_osc = PERIOD TIMEGRP "osc" 20 ns HIGH 50%; 
+ -------------------------------------------------------------------------------- 
+ Slack (hold path):      0.458ns (requirement - (clock path skew + uncertainty - data path)) 
+   Source:               clk25 (FF) 
+   Destination:          clk25 (FF) 
+   Requirement:          0.000ns 
+   Data Path Delay:      0.458ns (Levels of Logic = 1) 
+   Clock Path Skew:      0.000ns 
+   Source Clock:         clk_BUFGP rising at 20.000ns 
+   Destination Clock:    clk_BUFGP rising at 20.000ns 
+   Clock Uncertainty:    0.000ns 
+  
+   Minimum Data Path at Fast Process Corner: clk25 to clk25 
+     Location             Delay type         Delay(ns)  Physical Resource 
+                                                        Logical Resource(s) 
+     -------------------------------------------------  ------------------- 
+     SLICE_X12Y33.DQ      Tcko                  0.234   clk25 
+                                                        clk25 
+     SLICE_X12Y33.D6      net (fanout=2)        0.027   clk25 
+     SLICE_X12Y33.CLK     Tah         (-Th)    -0.197   clk25 
+                                                        clk25_INV_1_o1_INV_0 
+                                                        clk25 
+     -------------------------------------------------  --------------------------- 
+     Total                                      0.458ns (0.431ns logic, 0.027ns route) 
+                                                        (94.1% logic, 5.9% route) 
+  
+ -------------------------------------------------------------------------------- 
+  
+ Component Switching Limit Checks: TS_osc = PERIOD TIMEGRP "osc" 20 ns HIGH 50%; 
+ -------------------------------------------------------------------------------- 
+ Slack: 17.334ns (period - min period limit) 
+   Period: 20.000ns 
+   Min period limit: 2.666ns (375.094MHz) (Tbcper_I) 
+   Physical resource: clk_BUFGP/BUFG/I0 
+   Logical resource: clk_BUFGP/BUFG/I0 
+   Location pin: BUFGMUX_X3Y8.I0 
+   Clock network: clk_BUFGP/IBUFG 
+ -------------------------------------------------------------------------------- 
+ Slack: 19.520ns (period - min period limit) 
+   Period: 20.000ns 
+   Min period limit: 0.480ns (2083.333MHz) (Tcp) 
+   Physical resource: clk25/CLK 
+   Logical resource: clk25/CK 
+   Location pin: SLICE_X12Y33.CLK 
+   Clock network: clk_BUFGP 
+ -------------------------------------------------------------------------------- 
+ Slack: 19.520ns (period - (min high pulse limit / (high pulse / period))) 
+   Period: 20.000ns 
+   High pulse: 10.000ns 
+   High pulse limit: 0.240ns (Trpw) 
+   Physical resource: clk25/SR 
+   Logical resource: clk25/SR 
+   Location pin: SLICE_X12Y33.SR 
+   Clock network: rst_IBUF 
+ -------------------------------------------------------------------------------- 
+  
+  
+ All constraints were met. 
+  
+  
+ Data Sheet report: 
+ ----------------- 
+ All values displayed in nanoseconds (ns) 
+  
+ Clock to Setup on destination clock clk 
+ ---------------+---------+---------+---------+---------+ 
+                | Src:Rise| Src:Fall| Src:Rise| Src:Fall| 
+ Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall| 
+ ---------------+---------+---------+---------+---------+ 
+ clk            |    1.055|         |         |         | 
+ ---------------+---------+---------+---------+---------+ 
+  
+  
+ Timing summary: 
+ --------------- 
+  
+ Timing errors: 0  Score: 0  (Setup/Max: 0, Hold: 0) 
+  
+ Constraints cover 1 paths, 0 nets, and 3 connections 
+  
+ Design statistics: 
+    Minimum period:   2.666ns{1}   (Maximum frequency: 375.094MHz) 
+  
+  
+ ------------------------------------Footnotes----------------------------------- 
+ 1)  The minimum period statistic assumes all single cycle delays. 
+  
+ Analysis completed Tue Jun 23 11:21:52 2026  
+ -------------------------------------------------------------------------------- 
+  
+ Timing Analyzer Settings: 
+ ------------------------- 
+ Timing Analyzer Settings  
+  
+ analysis_name  "Analysis 1" 
+ analysis_type  "design timing constraints" 
+ analysis_speed  -2 
+ analysis_voltage  1.140000 
+ analysis_temperature  85.000000 
+  
+ analyze_unconstrained_paths  false 
+ analzye_component_switching_limits  true 
+  
+ report_datasheet  true 
+ report_timegroups  false 
+ report_constraints_interaction  false 
+  
+ paths_per_constraint  3 
+  
+  
+ Peak Memory Usage: 4993 MB 
+  
+  

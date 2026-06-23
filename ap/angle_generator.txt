@@ -1,0 +1,15 @@
+module angle_generator(
+    input clk,
+    input rst,
+    output reg [15:0] angle
+);
+
+always @(posedge clk or posedge rst)
+begin
+    if(rst)
+        angle <= 16'd0;
+    else
+        angle <= angle + 16'd128;
+end
+
+endmodule

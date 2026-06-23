@@ -1,0 +1,77 @@
+module top_module(
+    input clk,
+    input rst,
+
+    output hsync,
+    output vsync,
+
+    output [3:0] red,
+    output [3:0] green,
+    output [3:0] blue
+);
+
+wire clk25;
+
+wire [9:0] pixel_x;
+wire [9:0] pixel_y;
+
+wire video_on;
+
+wire [15:0] angle;
+
+wire signed [15:0] sin_out;
+wire signed [15:0] cos_out;
+
+wire [9:0] wave_y;
+
+wire wave_pixel;
+
+clock_divider U1(
+    .clk(clk),
+    .rst(rst),
+    .clk25(clk25)
+);
+
+vga_controller U2(
+    .clk25(clk25),
+    .rst(rst),
+    .hsync(hsync),
+    .vsync(vsync),
+    .video_on(video_on),
+    .pixel_x(pixel_x),
+    .pixel_y(pixel_y)
+);
+
+angle_generator U3(
+    .clk(clk25),
+    .rst(rst),
+    .angle(angle)
+);
+
+cordic U4(
+    .clk(clk25),
+    .angle(angle),
+    .sin_out(sin_out),
+    .cos_out(cos_out)
+);
+
+amplitude_scaler U5(
+    .sin_in(sin_out),
+    .wave_y(wave_y)
+);
+
+wave_plotter U6(
+    .pixel_y(pixel_y),
+    .wave_y(wave_y),
+    .wave_pixel(wave_pixel)
+);
+
+rgb_generator U7(
+    .wave_pixel(wave_pixel),
+    .video_on(video_on),
+    .red(red),
+    .green(green),
+    .blue(blue)
+);
+
+endmodule
